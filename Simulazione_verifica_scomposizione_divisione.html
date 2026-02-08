@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divisione tra Polinomi e Scomposizione in Fattori – Verifica</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$','$']],
+    displayMath: [['$$','$$']]
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f4f8f6;color:#2c3e50;line-height:1.75;padding:20px}
+.container{max-width:920px;margin:0 auto}
+h1{text-align:center;color:#2e7d6f;margin-bottom:4px;font-size:1.55em}
+.subtitle{text-align:center;color:#5a8a7a;margin-bottom:22px;font-size:.97em}
+.tab-buttons{display:flex;gap:4px}
+.tab-btn{padding:12px 32px;border:none;background:#c2ddd5;color:#2e7d6f;font-size:1.05em;font-weight:700;cursor:pointer;border-radius:10px 10px 0 0;transition:background .3s}
+.tab-btn.active{background:#fff;color:#1a5c4e;box-shadow:0 -2px 6px rgba(0,0,0,.06)}
+.tab-btn:hover:not(.active){background:#aed1c6}
+.tab-content{display:none;background:#fff;padding:28px 24px;border-radius:0 10px 10px 10px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.tab-content.active{display:block}
+.exercise{background:#f8fbfa;border-left:4px solid #3d8b7a;border-radius:8px;padding:20px;margin-bottom:28px}
+.exercise-title{font-weight:700;color:#1a5c4e;font-size:1.12em;margin-bottom:10px}
+.exercise-text{background:#eef5f2;padding:16px;border-radius:6px;margin-bottom:14px;border:1px solid #d0e4dc}
+.accordion-btn{width:100%;text-align:left;padding:10px 16px;margin-top:6px;border:none;border-radius:6px;font-size:.93em;font-weight:600;cursor:pointer;transition:background .25s;display:flex;justify-content:space-between;align-items:center}
+.accordion-btn::after{content:'▸';font-size:1.1em;transition:transform .3s}
+.accordion-btn.open::after{transform:rotate(90deg)}
+.btn-teoria{background:#dde8f8;color:#1e4b8f}
+.btn-teoria:hover{background:#c9dbf2}
+.btn-suggerimenti{background:#fff4d6;color:#8d6e0f}
+.btn-suggerimenti:hover{background:#ffe9b3}
+.btn-svolgimento{background:#d4f5e3;color:#166534}
+.btn-svolgimento:hover{background:#b8ecd0}
+.btn-soluzione{background:#ebe0fb;color:#5b21b6}
+.btn-soluzione:hover{background:#d9c8f5}
+.accordion-content{display:none;padding:16px;margin-top:4px;border-radius:6px;background:#fff;border:1px solid #e0e0e0;overflow-x:auto}
+.accordion-content.show{display:block}
+.step{margin:10px 0;padding-left:8px;border-left:3px solid #b0d4c8}
+.step-label{color:#6b9080;font-style:italic;font-size:.9em;margin-bottom:4px}
+.highlight{background:#e8f5e9;padding:10px 14px;border-radius:5px;border-left:3px solid #27ae60;margin:10px 0}
+.warning{background:#fff8e1;padding:10px 14px;border-radius:5px;border-left:3px solid #f9a825;margin:10px 0}
+.result-box{background:#f3e8ff;padding:12px;border-radius:6px;border:2px solid #8e44ad;margin:12px 0;font-weight:600;text-align:center}
+.ruffini{border-collapse:collapse;margin:16px auto}
+.ruffini td{padding:7px 13px;text-align:center;min-width:44px}
+.ruffini .fc{border-right:2px solid #2c3e50;font-weight:700;color:#c0392b}
+.ruffini .bl td{border-bottom:2px solid #2c3e50}
+.punteggio-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9em}
+.punteggio-table th,.punteggio-table td{border:1px solid #bbb;padding:6px 10px;text-align:center}
+.punteggio-table th{background:#e6f0ed;color:#2e7d6f}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📐 Divisione tra Polinomi e Scomposizione in Fattori</h1>
+<p class="subtitle">Verifica delle competenze — Prova con svolgimento guidato</p>
+
+<div class="tab-buttons">
+<button class="tab-btn active" onclick="openTab('provaA',this)">📝 Prova A</button>
+<button class="tab-btn" onclick="openTab('provaB',this)">📝 Prova B</button>
+</div>
+
+<!-- ======================================================= -->
+<!--                       PROVA A                           -->
+<!-- ======================================================= -->
+<div id="provaA" class="tab-content active">
+
+<!-- ============ ESERCIZIO 1 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 1 &nbsp;(1,5 pt)</div>
+<div class="exercise-text">
+Esegui, se possibile, la divisione di
+$\dfrac{1}{3}m^{4}t^{6}+\dfrac{1}{2}m^{2}t^{4}+11m^{3}t^{5}-\dfrac{1}{3}m^{4}t^{3}$
+per ciascuno dei seguenti monomi:<br><br>
+<b>a)</b> $-\dfrac{1}{2}m^{3}t^{4}$ &emsp;
+<b>b)</b> $\dfrac{2}{3}m^{2}t^{3}$ &emsp;
+<b>c)</b> $-3t^{3}$
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Divisione di un polinomio per un monomio</b><br><br>
+Un polinomio $A$ è <em>divisibile</em> per un monomio $m$ se <strong>ogni termine</strong> di $A$ ha grado
+<strong>maggiore o uguale</strong> a quello di $m$ <em>rispetto a ciascuna variabile</em>.<br><br>
+<u>Procedimento:</u> si divide ciascun termine del polinomio per il monomio, applicando le regole della divisione tra monomi:
+$$\frac{a \cdot x^{\alpha}}{b \cdot x^{\beta}} = \frac{a}{b}\,x^{\alpha - \beta}\qquad (\alpha \ge \beta)$$
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Prima di svolgere la divisione, controlla il <b>grado di ogni termine</b> del dividendo rispetto a <em>ciascuna variabile</em> presente nel monomio divisore.
+Se anche un solo termine ha grado minore, la divisione <u>non è possibile</u>.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">a) Divisore $-\frac{1}{2}m^{3}t^{4}$ — Verifica di possibilità</div>
+I gradi del divisore sono: $m^{3}$ e $t^{4}$.<br>
+Esaminiamo i termini del dividendo:
+<ul>
+<li>$\frac{1}{3}m^{4}t^{6}$: $m^4\ge m^3$ ✓ e $t^6\ge t^4$ ✓</li>
+<li>$\frac{1}{2}m^{2}t^{4}$: $m^{2} &lt; m^{3}$ ✗ → <b>la divisione non è possibile</b></li>
+</ul>
+Il termine $\frac{1}{2}m^{2}t^{4}$ ha grado in $m$ minore di quello del divisore, e il termine $-\frac{1}{3}m^{4}t^{3}$ ha grado in $t$ minore di quello del divisore.
+</div>
+
+<div class="step">
+<div class="step-label">b) Divisore $\frac{2}{3}m^{2}t^{3}$ — Verifica e calcolo</div>
+Gradi del divisore: $m^{2}$ e $t^{3}$. Tutti i termini del dividendo hanno grado $\ge 2$ in $m$ e $\ge 3$ in $t$: divisione possibile. ✓<br><br>
+Dividiamo ciascun termine:
+$$\frac{1}{3}m^{4}t^{6} : \frac{2}{3}m^{2}t^{3} = \frac{1/3}{2/3}\,m^{4-2}t^{6-3} = \frac{1}{2}m^{2}t^{3}$$
+$$\frac{1}{2}m^{2}t^{4} : \frac{2}{3}m^{2}t^{3} = \frac{1/2}{2/3}\,m^{0}t^{1} = \frac{3}{4}\,t$$
+$$11m^{3}t^{5} : \frac{2}{3}m^{2}t^{3} = \frac{11}{2/3}\,m^{1}t^{2} = \frac{33}{2}\,mt^{2}$$
+$$-\frac{1}{3}m^{4}t^{3} : \frac{2}{3}m^{2}t^{3} = \frac{-1/3}{2/3}\,m^{2}t^{0} = -\frac{1}{2}\,m^{2}$$
+Risultato: $\dfrac{1}{2}m^{2}t^{3}+\dfrac{3}{4}t+\dfrac{33}{2}mt^{2}-\dfrac{1}{2}m^{2}$.
+</div>
+
+<div class="step">
+<div class="step-label">c) Divisore $-3t^{3}$ — Verifica e calcolo</div>
+L'unica variabile del divisore è $t^{3}$. Tutti i termini hanno grado in $t$ ≥ 3: divisione possibile. ✓<br><br>
+$$\frac{1}{3}m^{4}t^{6}:(-3t^{3})=-\frac{1}{9}m^{4}t^{3}$$
+$$\frac{1}{2}m^{2}t^{4}:(-3t^{3})=-\frac{1}{6}m^{2}t$$
+$$11m^{3}t^{5}:(-3t^{3})=-\frac{11}{3}m^{3}t^{2}$$
+$$-\frac{1}{3}m^{4}t^{3}:(-3t^{3})=+\frac{1}{9}m^{4}$$
+Risultato: $-\dfrac{1}{9}m^{4}t^{3}-\dfrac{1}{6}m^{2}t-\dfrac{11}{3}m^{3}t^{2}+\dfrac{1}{9}m^{4}$.
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+<b>a)</b> Non è possibile<br>
+<b>b)</b> $\dfrac{1}{2}m^{2}t^{3}+\dfrac{3}{4}t+\dfrac{33}{2}mt^{2}-\dfrac{1}{2}m^{2}$<br>
+<b>c)</b> $-\dfrac{1}{9}m^{4}t^{3}-\dfrac{1}{6}m^{2}t-\dfrac{11}{3}m^{3}t^{2}+\dfrac{1}{9}m^{4}$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 2 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 2 &nbsp;(1,5 pt)</div>
+<div class="exercise-text">
+Per quale valore di $k$ la divisione
+$(15y^{4}-6y^{3}+ky^{2}+12y-4):(3y^{3}-y+2)$
+risulta esatta? Calcola poi il quoziente.
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Divisione tra polinomi</b><br><br>
+Dati $A(x)$ di grado $n$ e $B(x)$ di grado $m$ con $n\ge m$, esistono e sono unici $Q(x)$ e $R(x)$ tali che:
+$$A(x) = B(x)\cdot Q(x) + R(x), \qquad \deg R &lt; \deg B \;\text{ oppure }\; R = 0.$$
+La divisione si dice <b>esatta</b> quando $R=0$.<br><br>
+Per trovare $k$: si esegue la divisione lasciando $k$ come parametro e si impone che il <b>resto sia nullo</b>.
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Esegui la divisione normalmente, trattando $k$ come un coefficiente letterale.
+Alla fine otterrai un resto che dipende da $k$: imponilo uguale a zero.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+Eseguiamo la divisione in colonna:<br><br>
+
+<div class="step">
+<div class="step-label">Passo 1 — Primo termine del quoziente</div>
+$15y^{4} \div 3y^{3} = 5y$<br>
+$5y \cdot (3y^{3}-y+2) = 15y^{4}-5y^{2}+10y$<br>
+Cambiamo segno e sommiamo:
+$$(15y^{4}-6y^{3}+ky^{2}+12y-4)-(15y^{4}-5y^{2}+10y) = -6y^{3}+(k+5)y^{2}+2y-4$$
+</div>
+
+<div class="step">
+<div class="step-label">Passo 2 — Secondo termine del quoziente</div>
+$-6y^{3} \div 3y^{3} = -2$<br>
+$-2 \cdot (3y^{3}-y+2) = -6y^{3}+2y-4$<br>
+Cambiamo segno e sommiamo:
+$$(-6y^{3}+(k+5)y^{2}+2y-4)-(-6y^{3}+2y-4) = (k+5)y^{2}$$
+</div>
+
+<div class="step">
+<div class="step-label">Passo 3 — Condizione di esattezza</div>
+Il resto è $(k+5)y^{2}$. Imponiamo $R = 0$:
+$$(k+5)y^{2}=0\;\Longrightarrow\; k+5=0\;\Longrightarrow\; k=-5$$
+</div>
+Il quoziente è $Q(y)=5y-2$.
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+$k = -5$, &emsp; $Q(y) = 5y - 2$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 3 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 3 &nbsp;(1,5 pt)</div>
+<div class="exercise-text">
+Esegui la divisione
+$\left(\dfrac{5}{2}x^{3}-x^{4}+\dfrac{3}{4}-\dfrac{5}{2}x\right):\left(-x+\dfrac{3}{4}+\dfrac{1}{2}x^{2}\right)$
+e poi verifica.
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Divisione tra polinomi e verifica</b><br><br>
+<ol>
+<li><b>Ordinare</b> dividendo e divisore per potenze decrescenti della medesima variabile.</li>
+<li>Eseguire l'algoritmo della divisione in colonna finché il grado del resto è minore di quello del divisore.</li>
+<li><b>Verifica:</b> controllare che $A = B\cdot Q + R$.</li>
+</ol>
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Ordina i polinomi per potenze <b>decrescenti</b> di $x$ prima di iniziare. Nota che il dividendo non contiene il termine in $x^{2}$: nel procedimento trattalo come $0\cdot x^{2}$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+Ordiniamo i polinomi:
+$$A(x)=-x^{4}+\frac{5}{2}x^{3}-\frac{5}{2}x+\frac{3}{4},\qquad B(x)=\frac{1}{2}x^{2}-x+\frac{3}{4}$$
+
+<div class="step">
+<div class="step-label">Passo 1</div>
+$-x^{4}\div\frac{1}{2}x^{2}=-2x^{2}$<br>
+$-2x^{2}\cdot\left(\frac{1}{2}x^{2}-x+\frac{3}{4}\right) = -x^{4}+2x^{3}-\frac{3}{2}x^{2}$<br>
+Sottraiamo dal dividendo (cambiamo segno e sommiamo):
+$$\left(-x^{4}+\frac{5}{2}x^{3}+0\,x^{2}-\frac{5}{2}x+\frac{3}{4}\right)-\left(-x^{4}+2x^{3}-\frac{3}{2}x^{2}\right)=\frac{1}{2}x^{3}+\frac{3}{2}x^{2}-\frac{5}{2}x+\frac{3}{4}$$
+</div>
+
+<div class="step">
+<div class="step-label">Passo 2</div>
+$\frac{1}{2}x^{3}\div\frac{1}{2}x^{2}=x$<br>
+$x\cdot\left(\frac{1}{2}x^{2}-x+\frac{3}{4}\right)=\frac{1}{2}x^{3}-x^{2}+\frac{3}{4}x$<br>
+Sottraiamo:
+$$\left(\frac{1}{2}x^{3}+\frac{3}{2}x^{2}-\frac{5}{2}x+\frac{3}{4}\right)-\left(\frac{1}{2}x^{3}-x^{2}+\frac{3}{4}x\right)=\frac{5}{2}x^{2}-\frac{13}{4}x+\frac{3}{4}$$
+</div>
+
+<div class="step">
+<div class="step-label">Passo 3</div>
+$\frac{5}{2}x^{2}\div\frac{1}{2}x^{2}=5$<br>
+$5\cdot\left(\frac{1}{2}x^{2}-x+\frac{3}{4}\right)=\frac{5}{2}x^{2}-5x+\frac{15}{4}$<br>
+Sottraiamo:
+$$\left(\frac{5}{2}x^{2}-\frac{13}{4}x+\frac{3}{4}\right)-\left(\frac{5}{2}x^{2}-5x+\frac{15}{4}\right)=\frac{7}{4}x-3$$
+Il grado del resto ($1$) è minore del grado del divisore ($2$) → ci fermiamo.
+</div>
+
+$$Q(x)=-2x^{2}+x+5,\qquad R(x)=\frac{7}{4}x-3$$
+
+<div class="step">
+<div class="step-label">Verifica: $B\cdot Q + R = A$?</div>
+$$\left(\frac{1}{2}x^{2}-x+\frac{3}{4}\right)\!\left(-2x^{2}+x+5\right)+\frac{7}{4}x-3$$
+Sviluppiamo $B\cdot Q$:
+$$-x^{4}+\frac{1}{2}x^{3}+\frac{5}{2}x^{2}+2x^{3}-x^{2}-5x-\frac{3}{2}x^{2}+\frac{3}{4}x+\frac{15}{4}$$
+Sommiamo i termini simili:
+$$-x^{4}+\frac{5}{2}x^{3}-\frac{17}{4}x+\frac{15}{4}$$
+Aggiungiamo il resto $\frac{7}{4}x-3$:
+$$-x^{4}+\frac{5}{2}x^{3}+\left(-\frac{17}{4}+\frac{7}{4}\right)x+\frac{15}{4}-3 = -x^{4}+\frac{5}{2}x^{3}-\frac{5}{2}x+\frac{3}{4}=A(x)\;\checkmark$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+$Q(x)=-2x^{2}+x+5$, &emsp; $R(x)=\dfrac{7}{4}x-3$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 4 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 4 &nbsp;(2,5 pt)</div>
+<div class="exercise-text">
+Esegui le divisioni con la regola di Ruffini:<br><br>
+<b>a)</b> $(5y^{5}-2y^{3}-y+4):(y+2)$<br><br>
+<b>b)</b> $\left(25b^{4}-\dfrac{11}{5}b\right):(5b+3)$
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Regola di Ruffini</b><br><br>
+Si applica per dividere un polinomio $P(x)$ per un binomio $(x-a)$.<br><br>
+<b>Schema:</b>
+<ol>
+<li>In alto a sinistra si scrive $a$ (l'opposto del termine noto del divisore).</li>
+<li>In alto si elencano tutti i coefficienti del dividendo, <em>compresi gli zeri</em> per i termini mancanti.</li>
+<li>Si riporta in basso il primo coefficiente.</li>
+<li>Si moltiplica per $a$, si somma al coefficiente successivo, si ripete.</li>
+<li>L'ultimo numero in basso è il <b>resto</b>; gli altri sono i coefficienti del quoziente.</li>
+</ol>
+Se il divisore è $(\alpha x + \beta)$ con $\alpha\ne 1$, si dividono dividendo e divisore per $\alpha$, si applica Ruffini, e poi si <b>moltiplica il resto per $\alpha$</b>.
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+<b>a)</b> Il dividendo manca dei termini in $y^{4}$ e $y^{2}$: ricorda di inserire coefficienti $0$.<br>
+<b>b)</b> Il coefficiente di $b$ nel divisore è $5 \ne 1$: dividi dividendo e divisore per $5$, poi applica Ruffini. Il resto ottenuto va poi moltiplicato per $5$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">a) $(5y^{5}-2y^{3}-y+4):(y+2)$ — opposto: $-2$</div>
+Coefficienti: $5,\;0,\;-2,\;0,\;-1,\;4$
+<table class="ruffini">
+<tr>
+<td class="fc">$-2$</td><td>$5$</td><td>$0$</td><td>$-2$</td><td>$0$</td><td>$-1$</td><td>$4$</td>
+</tr>
+<tr class="bl">
+<td class="fc"></td><td></td><td>$-10$</td><td>$20$</td><td>$-36$</td><td>$72$</td><td>$-142$</td>
+</tr>
+<tr>
+<td class="fc"></td><td>$5$</td><td>$-10$</td><td>$18$</td><td>$-36$</td><td>$71$</td><td>$-138$</td>
+</tr>
+</table>
+$Q(y)=5y^{4}-10y^{3}+18y^{2}-36y+71$, &emsp; $R=-138$.
+</div>
+
+<div class="step">
+<div class="step-label">b) $(25b^{4}-\frac{11}{5}b):(5b+3)$</div>
+Dividiamo dividendo e divisore per $5$:
+$$\left(5b^{4}-\frac{11}{25}b\right):\left(b+\frac{3}{5}\right)$$
+Opposto: $-\frac{3}{5}$. Coefficienti: $5,\;0,\;0,\;-\frac{11}{25},\;0$
+<table class="ruffini">
+<tr>
+<td class="fc">$-\frac{3}{5}$</td><td>$5$</td><td>$0$</td><td>$0$</td><td>$-\frac{11}{25}$</td><td>$0$</td>
+</tr>
+<tr class="bl">
+<td class="fc"></td><td></td><td>$-3$</td><td>$\frac{9}{5}$</td><td>$-\frac{27}{25}$</td><td>$\frac{114}{125}$</td>
+</tr>
+<tr>
+<td class="fc"></td><td>$5$</td><td>$-3$</td><td>$\frac{9}{5}$</td><td>$-\frac{38}{25}$</td><td>$\frac{114}{125}$</td>
+</tr>
+</table>
+$Q(b)=5b^{3}-3b^{2}+\frac{9}{5}b-\frac{38}{25}$<br><br>
+Poiché abbiamo diviso il dividendo per $5$, il resto della divisione originale è:
+$$R=\frac{114}{125}\times 5=\frac{114}{25}$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+<b>a)</b> $Q=5y^{4}-10y^{3}+18y^{2}-36y+71$;&ensp; $R=-138$<br><br>
+<b>b)</b> $Q=5b^{3}-3b^{2}+\dfrac{9}{5}b-\dfrac{38}{25}$;&ensp; $R=\dfrac{114}{25}$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 5 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 5 &nbsp;(1 pt)</div>
+<div class="exercise-text">
+Calcola $(x^{2}y^{2}-3x^{2}-3xy^{3}+9xy+2x-y):(x-3y)$ rispetto alla variabile $x$.
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Ruffini rispetto a una variabile</b><br><br>
+Si sceglie una variabile (qui $x$) come variabile principale e si considera l'altra ($y$) come parametro.<br>
+Si riscrive il polinomio <b>ordinandolo per potenze decrescenti di $x$</b>, raggruppando i coefficienti che contengono $y$.<br>
+Si applica poi Ruffini normalmente: nell'opposto e nei coefficienti compariranno espressioni in $y$.
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Riscrivi il polinomio raggruppando le potenze di $x$:
+il termine in $x^{2}$ ha coefficiente $(y^{2}-3)$,
+il termine in $x^{1}$ ha coefficiente $(-3y^{3}+9y+2)$,
+il termine noto è $(-y)$. L'opposto del termine noto del divisore è $+3y$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+Raccogliamo per potenze di $x$:
+$$\bigl[(y^{2}-3)\,x^{2}+(-3y^{3}+9y+2)\,x+(-y)\bigr]:(x-3y)$$
+Opposto: $+3y$. Applichiamo Ruffini:
+<table class="ruffini">
+<tr>
+<td class="fc">$3y$</td><td>$y^{2}-3$</td><td>$-3y^{3}+9y+2$</td><td>$-y$</td>
+</tr>
+<tr class="bl">
+<td class="fc"></td><td></td><td>$3y^{3}-9y$</td><td>$6y$</td>
+</tr>
+<tr>
+<td class="fc"></td><td>$y^{2}-3$</td><td>$2$</td><td>$5y$</td>
+</tr>
+</table>
+Dettaglio dei calcoli:
+<ul>
+<li>Riporto il primo coefficiente: $y^{2}-3$</li>
+<li>$(y^{2}-3)\cdot 3y = 3y^{3}-9y\;$; somma col secondo: $(-3y^{3}+9y+2)+(3y^{3}-9y)=2$</li>
+<li>$2\cdot 3y=6y\;$; somma col terzo: $(-y)+6y = 5y$</li>
+</ul>
+$$Q(x)=(y^{2}-3)\,x+2,\qquad R=5y$$
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+$Q(x)=(y^{2}-3)\,x+2$, &emsp; $R=5y$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 6 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 6 &nbsp;(2 pt)</div>
+<div class="exercise-text">
+L'area del trapezio $ABCD$ misura $6x^{3}+3x^{2}+3x+\dfrac{3}{2}$.
+Le basi misurano $AB = 4x^{2}+2$ e $DC = 2x^{2}+1$ e l'altezza è $AD$.
+Quanto vale la misura dell'area del semicerchio di diametro $AD$?
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Formule utili:</b><br>
+<ul>
+<li>Area del trapezio: $A_{\text{trap}}=\dfrac{(B+b)\cdot h}{2}$, da cui $h=\dfrac{2A_{\text{trap}}}{B+b}$.</li>
+<li>Area del semicerchio di diametro $d$: $A_{\text{sem}}=\dfrac{1}{2}\pi r^{2}=\dfrac{\pi}{8}d^{2}$.</li>
+</ul>
+Per calcolare $AD$ (l'altezza) si inverte la formula dell'area del trapezio; ciò richiede una <b>divisione tra polinomi</b>.
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Ricava $AD$ dalla formula dell'area del trapezio:
+$$AD = \frac{2\cdot A_{\text{trap}}}{AB + DC}$$
+Poi sostituisci nella formula dell'area del semicerchio.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">Calcolo di $AD$</div>
+$$AD = \frac{2\left(6x^{3}+3x^{2}+3x+\frac{3}{2}\right)}{(4x^{2}+2)+(2x^{2}+1)}=\frac{12x^{3}+6x^{2}+6x+3}{6x^{2}+3}$$
+Eseguiamo la divisione:<br><br>
+<b>Passo 1:</b> $12x^{3}\div 6x^{2}=2x$<br>
+$2x\cdot(6x^{2}+3)=12x^{3}+6x$<br>
+$(12x^{3}+6x^{2}+6x+3)-(12x^{3}+6x)=6x^{2}+3$<br><br>
+<b>Passo 2:</b> $6x^{2}\div 6x^{2}=1$<br>
+$1\cdot(6x^{2}+3)=6x^{2}+3$<br>
+$(6x^{2}+3)-(6x^{2}+3)=0$<br><br>
+$$AD = 2x+1$$
+</div>
+<div class="step">
+<div class="step-label">Area del semicerchio</div>
+$$A_{\text{sem}}=\frac{\pi}{8}\cdot AD^{2}=\frac{\pi}{8}\cdot(2x+1)^{2}=\frac{\pi}{8}(4x^{2}+4x+1)$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+$A_{\text{semicerchio}}=\dfrac{\pi}{8}(4x^{2}+4x+1)$
+</div>
+</div>
+</div>
+
+<table class="punteggio-table">
+<tr><th>Esercizio</th><th>1</th><th>2</th><th>3</th><th>4a</th><th>4b</th><th>5</th><th>6</th><th>TOTALE</th></tr>
+<tr><td><b>Punteggio</b></td><td>1,5</td><td>1,5</td><td>1,5</td><td>1</td><td>1,5</td><td>1</td><td>2</td><td><b>10</b></td></tr>
+</table>
+
+</div>
+<!-- ====== FINE PROVA A ====== -->
+<!-- ======================================================= -->
+<!--                       PROVA B                           -->
+<!-- ======================================================= -->
+<div id="provaB" class="tab-content">
+
+<!-- ============ ESERCIZIO 1 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 1 &nbsp;(2 pt) — Vero o Falso?</div>
+<div class="exercise-text">
+<b>a.</b> $4a^{2}+9b^{2}+9+6ab+6a+9b$ è il quadrato del trinomio $2a+3b+3$. &emsp; <b>V &nbsp;F</b><br><br>
+<b>b.</b> Il polinomio $4x^{2}+2x+1$ è irriducibile. &emsp; <b>V &nbsp;F</b><br><br>
+<b>c.</b> $(a-b)(a^{2}-ab-b^{2})$ è la differenza di due cubi. &emsp; <b>V &nbsp;F</b><br><br>
+<b>d.</b> Il massimo comune divisore dei polinomi $3x^{2}(z^{2}+1)$ e $3x^{2}+1$ è $3x^{2}$. &emsp; <b>V &nbsp;F</b><br><br>
+<b>e.</b> Il resto della divisione del polinomio $x^{6}-x^{4}+x^{2}-k$ per $x+1$ è $1-k$. &emsp; <b>V &nbsp;F</b>
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Concetti coinvolti:</b>
+<ul>
+<li><b>Quadrato di trinomio:</b> $(A+B+C)^{2}=A^{2}+B^{2}+C^{2}+2AB+2AC+2BC$.</li>
+<li><b>Polinomio irriducibile:</b> un polinomio che non si può scomporre come prodotto di polinomi di grado inferiore a coefficienti razionali. Un trinomio $ax^{2}+bx+c$ è irriducibile (su $\mathbb{Q}$) quando il discriminante $\Delta=b^{2}-4ac$ non è un quadrato perfetto (o è negativo).</li>
+<li><b>Differenza di cubi:</b> $a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})$. Attenzione al <em>segno</em> del termine misto!</li>
+<li><b>MCD di polinomi:</b> si scompongono in fattori irriducibili e si prendono i fattori comuni con il minimo esponente.</li>
+<li><b>Teorema del resto:</b> il resto della divisione di $P(x)$ per $(x-a)$ è $P(a)$.</li>
+</ul>
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+<b>a.</b> Sviluppa $(2a+3b+3)^{2}$ e confronta.<br>
+<b>b.</b> Calcola il discriminante $\Delta = 2^{2}-4\cdot4\cdot1$.<br>
+<b>c.</b> Confronta con la formula $a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})$: il segno del termine misto nel secondo fattore è $+ab$, non $-ab$.<br>
+<b>d.</b> I due polinomi hanno fattori irriducibili in comune?<br>
+<b>e.</b> Applica il Teorema del resto calcolando $P(-1)$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">a. Sviluppo di $(2a+3b+3)^{2}$</div>
+$$(2a+3b+3)^{2}=(2a)^{2}+(3b)^{2}+3^{2}+2(2a)(3b)+2(2a)(3)+2(3b)(3)$$
+$$= 4a^{2}+9b^{2}+9+\boldsymbol{12ab}+\boldsymbol{12a}+\boldsymbol{18b}$$
+Il polinomio dato ha invece $6ab+6a+9b$: i doppi prodotti sono esattamente <b>la metà</b>.
+<div class="warning">⚠️ <b>FALSO</b> — I doppi prodotti non corrispondono.</div>
+</div>
+
+<div class="step">
+<div class="step-label">b. $4x^{2}+2x+1$ è irriducibile?</div>
+Calcoliamo il discriminante:
+$$\Delta = 2^{2}-4\cdot4\cdot1 = 4-16 = -12 < 0$$
+Il discriminante è negativo, quindi il trinomio non è scomponibile in $\mathbb{R}$ (è un «falso quadrato»).
+<div class="highlight">✅ <b>VERO</b> — Il polinomio è irriducibile.</div>
+</div>
+
+<div class="step">
+<div class="step-label">c. $(a-b)(a^{2}-ab-b^{2})$ è $a^{3}-b^{3}$?</div>
+La scomposizione corretta è:
+$$a^{3}-b^{3}=(a-b)(a^{2}\boldsymbol{+}ab+b^{2})$$
+Nel nostro prodotto il termine misto è $\boldsymbol{-}ab$ e il segno di $b^{2}$ è $\boldsymbol{-}b^{2}$, quindi non corrisponde.
+Verifica diretta: $(a-b)(a^{2}-ab-b^{2})=a^{3}-a^{2}b-ab^{2}-a^{2}b+ab^{2}+b^{3}=a^{3}-2a^{2}b+b^{3}\ne a^{3}-b^{3}$.
+<div class="warning">⚠️ <b>FALSO</b></div>
+</div>
+
+<div class="step">
+<div class="step-label">d. $\text{MCD}(3x^{2}(z^{2}+1),\;3x^{2}+1)=3x^{2}$?</div>
+Fattori irriducibili del primo: $3$, $x^{2}$, $(z^{2}+1)$.<br>
+Il secondo polinomio $3x^{2}+1$ è <b>irriducibile</b> (non si scompone ulteriormente).<br>
+I due polinomi non condividono alcun fattore irriducibile, quindi:
+$$\text{MCD}=1$$
+<div class="warning">⚠️ <b>FALSO</b> — Il MCD è $1$, non $3x^{2}$.</div>
+</div>
+
+<div class="step">
+<div class="step-label">e. Resto della divisione di $x^{6}-x^{4}+x^{2}-k$ per $x+1$</div>
+Per il Teorema del resto, $R=P(-1)$:
+$$P(-1)=(-1)^{6}-(-1)^{4}+(-1)^{2}-k = 1-1+1-k = 1-k$$
+<div class="highlight">✅ <b>VERO</b> — Il resto è $1-k$.</div>
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+a. <b>F</b> &emsp; b. <b>V</b> &emsp; c. <b>F</b> &emsp; d. <b>F</b> &emsp; e. <b>V</b>
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 2 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 2 &nbsp;(1,5 pt)</div>
+<div class="exercise-text">
+Verifica <b>senza effettuare la divisione</b> che il polinomio $P(x)=3x^{5}-7x^{4}+3x^{3}-3x^{2}+4$ è divisibile per $3x+2$ e per $(x-2)(x-1)$, ma <b>non</b> è divisibile per $(x-2)(x+1)$.
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Teorema di Ruffini:</b> un polinomio $P(x)$ è divisibile per $(x-a)$ se e solo se $P(a)=0$.<br><br>
+<b>Divisibilità per un prodotto:</b> $P(x)$ è divisibile per $(x-a)(x-b)$ (con $a\ne b$) se e solo se $P(a)=0$ <b>e</b> $P(b)=0$.<br><br>
+Se il divisore è $(\alpha x+\beta)$ con $\alpha\ne 1$, si divide tutto per $\alpha$ ottenendo $\left(x+\frac{\beta}{\alpha}\right)$ e si valuta $P\!\left(-\frac{\beta}{\alpha}\right)$.
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Per $3x+2$: calcola $P\!\left(-\frac{2}{3}\right)$ (attenzione: converrà prima dividere per $3$).<br>
+Per $(x-2)(x-1)$: basta calcolare $P(2)$ e $P(1)$.<br>
+Per $(x-2)(x+1)$: basta calcolare $P(-1)$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">Divisibilità per $3x+2$</div>
+Dividiamo dividendo e divisore per $3$:
+$$\bar{P}(x)=x^{5}-\frac{7}{3}x^{4}+x^{3}-x^{2}+\frac{4}{3},\qquad \text{divisore: }x+\frac{2}{3}$$
+Calcoliamo $\bar{P}\!\left(-\frac{2}{3}\right)$:
+$$\bar{P}\!\left(-\frac{2}{3}\right)=\left(-\frac{2}{3}\right)^{5}-\frac{7}{3}\left(-\frac{2}{3}\right)^{4}+\left(-\frac{2}{3}\right)^{3}-\left(-\frac{2}{3}\right)^{2}+\frac{4}{3}$$
+$$=-\frac{32}{243}-\frac{112}{243}-\frac{8}{27}-\frac{4}{9}+\frac{4}{3}$$
+$$=\frac{-32-112-72-108+324}{243}=\frac{0}{243}=0$$
+Poiché $\bar{P}\!\left(-\frac{2}{3}\right)=0$, il polinomio $P(x)$ è <b>divisibile per $3x+2$</b>. ✓
+</div>
+
+<div class="step">
+<div class="step-label">Divisibilità per $(x-2)(x-1)$</div>
+$$P(2)=3\cdot 32-7\cdot 16+3\cdot 8-3\cdot 4+4 = 96-112+24-12+4 = 0\;\checkmark$$
+$$P(1)=3-7+3-3+4=0\;\checkmark$$
+Poiché $P(2)=0$ e $P(1)=0$, il polinomio è <b>divisibile per $(x-2)(x-1)$</b>. ✓
+</div>
+
+<div class="step">
+<div class="step-label">Non divisibilità per $(x-2)(x+1)$</div>
+Abbiamo già verificato $P(2)=0$. Calcoliamo $P(-1)$:
+$$P(-1)=3(-1)-7(1)+3(-1)-3(1)+4=-3-7-3-3+4=-12\ne 0$$
+Poiché $P(-1)\ne 0$, $P(x)$ <b>non è divisibile</b> per $(x+1)$ e quindi non è divisibile per $(x-2)(x+1)$. ✗
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+$P(x)$ è divisibile per $3x+2$ e per $(x-2)(x-1)$,<br>
+ma <b>non</b> è divisibile per $(x-2)(x+1)$.
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 3 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 3 &nbsp;(1,5 pt)</div>
+<div class="exercise-text">
+<b>a.</b> Per quale valore di $m$ il polinomio $(m-3)x^{5}-(m+6)x-3m$ è divisibile per $(x-2)$?<br><br>
+<b>b.</b> Per quale valore di $a$ il resto della divisione $\left(z^{4}+\dfrac{a}{5}z^{2}+z+\dfrac{2}{5}\right):\left(z+\dfrac{1}{5}\right)$ è $\dfrac{1}{5}$?
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Teorema del resto:</b> il resto della divisione di $P(x)$ per $(x-a)$ è $P(a)$.<br><br>
+<b>Teorema di Ruffini:</b> $P(x)$ è divisibile per $(x-a)$ se e solo se $P(a)=0$.<br><br>
+Combinando i due teoremi: se vogliamo che il resto sia un certo valore $r$, imponiamo $P(a)=r$.
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+<b>a.</b> Calcola $P(2)$ (sostituisci $x=2$) e imponi $P(2)=0$. Risolvi in $m$.<br>
+<b>b.</b> Calcola $P\!\left(-\frac{1}{5}\right)$ e imponi il risultato uguale a $\frac{1}{5}$. Risolvi in $a$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">a. $P(x)=(m-3)x^{5}-(m+6)x-3m$ divisibile per $(x-2)$</div>
+Per il Teorema di Ruffini, imponiamo $P(2)=0$:
+$$P(2)=(m-3)\cdot 2^{5}-(m+6)\cdot 2-3m$$
+$$= 32(m-3)-2(m+6)-3m$$
+$$= 32m-96-2m-12-3m = 27m-108$$
+Imponiamo $P(2)=0$:
+$$27m-108=0 \;\Longrightarrow\; 27m=108 \;\Longrightarrow\; m=4$$
+</div>
+
+<div class="step">
+<div class="step-label">b. $P(z)=z^{4}+\frac{a}{5}z^{2}+z+\frac{2}{5}$, resto della divisione per $\left(z+\frac{1}{5}\right)$ uguale a $\frac{1}{5}$</div>
+Per il Teorema del resto, $R=P\!\left(-\frac{1}{5}\right)$:
+$$P\!\left(-\frac{1}{5}\right)=\left(-\frac{1}{5}\right)^{4}+\frac{a}{5}\left(-\frac{1}{5}\right)^{2}+\left(-\frac{1}{5}\right)+\frac{2}{5}$$
+$$=\frac{1}{625}+\frac{a}{125}-\frac{1}{5}+\frac{2}{5}=\frac{a}{125}+\frac{1}{625}+\frac{1}{5}$$
+Imponiamo $P\!\left(-\frac{1}{5}\right)=\frac{1}{5}$:
+$$\frac{a}{125}+\frac{1}{625}+\frac{1}{5}=\frac{1}{5}$$
+$$\frac{a}{125}+\frac{1}{625}=0$$
+Moltiplichiamo per $625$:
+$$5a+1=0 \;\Longrightarrow\; a=-\frac{1}{5}$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+<b>a.</b> $m=4$ &emsp;&emsp; <b>b.</b> $a=-\dfrac{1}{5}$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 4 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 4 &nbsp;(2 pt) — Scomponi in fattori</div>
+<div class="exercise-text">
+<b>a.</b> $x^{4}+4y^{2}+9z^{6}-4x^{2}y+6x^{2}z^{3}-12yz^{3}$<br><br>
+<b>b.</b> $b^{3}x^{2}-2b^{2}x^{3}+bx^{4}-bx^{2}y^{2}$<br><br>
+<b>c.</b> $4m^{4}x^{2}-4n^{4}x^{2}+3m^{4}y^{2}-3n^{4}y^{2}$<br><br>
+<b>d.</b> $x^{5}-6x^{4}+12x^{3}-8x^{2}$
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Tecniche di scomposizione:</b>
+<ul>
+<li><b>Quadrato di trinomio:</b> $(A+B+C)^{2}=A^{2}+B^{2}+C^{2}+2AB+2AC+2BC$</li>
+<li><b>Raccoglimento a fattore comune</b> (totale e parziale)</li>
+<li><b>Quadrato di binomio:</b> $A^{2}\pm 2AB+B^{2}=(A\pm B)^{2}$</li>
+<li><b>Differenza di quadrati:</b> $A^{2}-B^{2}=(A-B)(A+B)$</li>
+<li><b>Cubo di binomio:</b> $A^{3}\pm 3A^{2}B+3AB^{2}\pm B^{3}=(A\pm B)^{3}$</li>
+</ul>
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+<b>a.</b> Individua tre «quadrati» ($x^{4}=(x^{2})^{2}$, $4y^{2}=(2y)^{2}$, $9z^{6}=(3z^{3})^{2}$) e verifica i «doppi prodotti».<br>
+<b>b.</b> Raccogli $bx^{2}$ da tutti i termini. Nel trinomio residuo cerca un quadrato di binomio, poi applica la differenza di quadrati.<br>
+<b>c.</b> Raccoglimento parziale di $4x^{2}$ e $3y^{2}$.<br>
+<b>d.</b> Raccogli $x^{2}$ e riconosci un cubo di binomio nel fattore residuo.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">a. Quadrato di trinomio</div>
+Individuiamo i tre termini al quadrato:
+$$x^{4}=(x^{2})^{2},\quad 4y^{2}=(2y)^{2},\quad 9z^{6}=(3z^{3})^{2}$$
+Verifichiamo i doppi prodotti:
+$$2\cdot x^{2}\cdot(-2y)=-4x^{2}y\;\checkmark \qquad 2\cdot x^{2}\cdot 3z^{3}=6x^{2}z^{3}\;\checkmark \qquad 2\cdot(-2y)\cdot 3z^{3}=-12yz^{3}\;\checkmark$$
+$$\boxed{x^{4}+4y^{2}+9z^{6}-4x^{2}y+6x^{2}z^{3}-12yz^{3}=(x^{2}-2y+3z^{3})^{2}}$$
+</div>
+
+<div class="step">
+<div class="step-label">b. Raccoglimento + quadrato di binomio + differenza di quadrati</div>
+$$b^{3}x^{2}-2b^{2}x^{3}+bx^{4}-bx^{2}y^{2}$$
+Raccogliamo $bx^{2}$:
+$$= bx^{2}(b^{2}-2bx+x^{2}-y^{2})$$
+Riconosciamo il quadrato di binomio $b^{2}-2bx+x^{2}=(b-x)^{2}$:
+$$= bx^{2}\!\left[(b-x)^{2}-y^{2}\right]$$
+Differenza di quadrati:
+$$\boxed{= bx^{2}(b-x+y)(b-x-y)}$$
+</div>
+
+<div class="step">
+<div class="step-label">c. Raccoglimento parziale + differenza di quadrati (doppia)</div>
+$$4m^{4}x^{2}-4n^{4}x^{2}+3m^{4}y^{2}-3n^{4}y^{2}$$
+Raccoglimento parziale:
+$$=4x^{2}(m^{4}-n^{4})+3y^{2}(m^{4}-n^{4})$$
+Raccogliamo $(m^{4}-n^{4})$:
+$$=(m^{4}-n^{4})(4x^{2}+3y^{2})$$
+Scomponiamo $m^{4}-n^{4}=(m^{2}-n^{2})(m^{2}+n^{2})=(m-n)(m+n)(m^{2}+n^{2})$:
+$$\boxed{=(m-n)(m+n)(m^{2}+n^{2})(4x^{2}+3y^{2})}$$
+</div>
+
+<div class="step">
+<div class="step-label">d. Raccoglimento + cubo di binomio</div>
+$$x^{5}-6x^{4}+12x^{3}-8x^{2}$$
+Raccogliamo $x^{2}$:
+$$= x^{2}(x^{3}-6x^{2}+12x-8)$$
+Riconosciamo il cubo $(x-2)^{3}=x^{3}-3\cdot x^{2}\cdot 2+3\cdot x\cdot 4-8=x^{3}-6x^{2}+12x-8$:
+$$\boxed{= x^{2}(x-2)^{3}}$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+<b>a.</b> $(x^{2}-2y+3z^{3})^{2}$<br><br>
+<b>b.</b> $bx^{2}(b-x+y)(b-x-y)$<br><br>
+<b>c.</b> $(m-n)(m+n)(m^{2}+n^{2})(4x^{2}+3y^{2})$<br><br>
+<b>d.</b> $x^{2}(x-2)^{3}$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 5 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 5 &nbsp;(2 pt) — Scomponi in fattori</div>
+<div class="exercise-text">
+<b>a.</b> $\dfrac{32}{81}ab^{6}-0{,}\overline{8}\,ab^{4}$<br><br>
+<b>b.</b> $a^{3}-a^{2}-20a$<br><br>
+<b>c.</b> $16a^{4}+\dfrac{4}{5}a^{2}z-b^{4}-\dfrac{1}{5}b^{2}z$<br><br>
+<b>d.</b> $32x^{3}-6x+1$
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>Tecniche aggiuntive:</b>
+<ul>
+<li><b>Numeri periodici:</b> $0{,}\overline{8}=\frac{8}{9}$.</li>
+<li><b>Trinomio speciale:</b> $x^{2}+sx+p=(x+a)(x+b)$ dove $a+b=s$ e $a\cdot b = p$.</li>
+<li><b>Raccoglimento parziale</b> e <b>differenza di quadrati</b>.</li>
+<li><b>Metodo di Ruffini per scomposizione:</b> si cercano gli <b>zeri razionali</b> del polinomio tra le frazioni $\pm\frac{\text{divisori del termine noto}}{\text{divisori del coeff. direttivo}}$.</li>
+</ul>
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+<b>a.</b> Trasforma $0{,}\overline{8}$ in $\frac{8}{9}$, poi raccogli e applica la differenza di quadrati.<br>
+<b>b.</b> Raccogli $a$, poi cerca un trinomio speciale ($s=-1$, $p=-20$).<br>
+<b>c.</b> Riordina, applica raccoglimento parziale e differenza di quadrati.<br>
+<b>d.</b> Prova a cercare zeri razionali con il metodo di Ruffini. Testa $x=-\frac{1}{2}$.
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">a. $\frac{32}{81}ab^{6}-0{,}\overline{8}\,ab^{4}$</div>
+Trasformiamo $0{,}\overline{8}=\frac{8}{9}$:
+$$=\frac{32}{81}ab^{6}-\frac{8}{9}ab^{4}$$
+Raccogliamo $\frac{8}{9}ab^{4}$:
+$$=\frac{8}{9}ab^{4}\!\left(\frac{4}{9}b^{2}-1\right)$$
+Differenza di quadrati $\left(\frac{2}{3}b\right)^{2}-1^{2}$:
+$$\boxed{=\frac{8}{9}ab^{4}\!\left(\frac{2}{3}b-1\right)\!\left(\frac{2}{3}b+1\right)}$$
+</div>
+
+<div class="step">
+<div class="step-label">b. $a^{3}-a^{2}-20a$</div>
+Raccogliamo $a$:
+$$= a(a^{2}-a-20)$$
+Trinomio speciale: cerchiamo due numeri con somma $-1$ e prodotto $-20$ → $(-5)$ e $(+4)$:
+$$\boxed{= a(a-5)(a+4)}$$
+</div>
+
+<div class="step">
+<div class="step-label">c. $16a^{4}+\frac{4}{5}a^{2}z-b^{4}-\frac{1}{5}b^{2}z$</div>
+Riordiniamo:
+$$=16a^{4}-b^{4}+\frac{4}{5}a^{2}z-\frac{1}{5}b^{2}z$$
+Differenza di quadrati per i primi due e raccoglimento parziale di $\frac{1}{5}z$:
+$$=(4a^{2}-b^{2})(4a^{2}+b^{2})+\frac{1}{5}z(4a^{2}-b^{2})$$
+Raccogliamo $(4a^{2}-b^{2})$:
+$$=(4a^{2}-b^{2})\!\left(4a^{2}+b^{2}+\frac{1}{5}z\right)$$
+Scomponiamo $4a^{2}-b^{2}=(2a-b)(2a+b)$:
+$$\boxed{=(2a-b)(2a+b)\!\left(4a^{2}+b^{2}+\frac{1}{5}z\right)}$$
+</div>
+
+<div class="step">
+<div class="step-label">d. $32x^{3}-6x+1$ — Metodo di Ruffini</div>
+<b>Ricerca degli zeri razionali:</b><br>
+Divisori del termine noto ($1$): $\pm 1$.<br>
+Divisori del coefficiente direttivo ($32$): $\pm 1,\pm 2,\pm 4,\pm 8,\pm 16,\pm 32$.<br>
+Zeri candidati: $\pm 1, \pm\frac{1}{2}, \pm\frac{1}{4}, \pm\frac{1}{8}, \pm\frac{1}{16}, \pm\frac{1}{32}$.<br><br>
+$P(1)=32-6+1=27\ne 0$<br>
+$P(-1)=-32+6+1=-25\ne 0$<br>
+$P\!\left(-\frac{1}{2}\right)=32\!\left(-\frac{1}{8}\right)-6\!\left(-\frac{1}{2}\right)+1=-4+3+1=0$ ✓<br><br>
+$x=-\frac{1}{2}$ è uno zero. Eseguiamo Ruffini:
+<table class="ruffini">
+<tr>
+<td class="fc">$-\frac{1}{2}$</td><td>$32$</td><td>$0$</td><td>$-6$</td><td>$1$</td>
+</tr>
+<tr class="bl">
+<td class="fc"></td><td></td><td>$-16$</td><td>$8$</td><td>$-1$</td>
+</tr>
+<tr>
+<td class="fc"></td><td>$32$</td><td>$-16$</td><td>$2$</td><td>$0$</td>
+</tr>
+</table>
+Quindi:
+$$32x^{3}-6x+1=\left(x+\frac{1}{2}\right)(32x^{2}-16x+2)$$
+Raccogliamo $2$ dal secondo fattore:
+$$=2\!\left(x+\frac{1}{2}\right)(16x^{2}-8x+1)$$
+Il trinomio $16x^{2}-8x+1$ è un quadrato perfetto: $(4x-1)^{2}$.
+$$=2\!\left(x+\frac{1}{2}\right)(4x-1)^{2}$$
+E infine $2\!\left(x+\frac{1}{2}\right)=2x+1$:
+$$\boxed{=(2x+1)(4x-1)^{2}}$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+<b>a.</b> $\dfrac{8}{9}ab^{4}\!\left(\dfrac{2}{3}b-1\right)\!\left(\dfrac{2}{3}b+1\right)$<br><br>
+<b>b.</b> $a(a-5)(a+4)$<br><br>
+<b>c.</b> $(2a-b)(2a+b)\!\left(4a^{2}+b^{2}+\dfrac{1}{5}z\right)$<br><br>
+<b>d.</b> $(2x+1)(4x-1)^{2}$
+</div>
+</div>
+</div>
+
+<!-- ============ ESERCIZIO 6 ============ -->
+<div class="exercise">
+<div class="exercise-title">Esercizio 6 &nbsp;(1 pt)</div>
+<div class="exercise-text">
+Determina MCD e mcm dei seguenti polinomi:<br>
+$4a^{5}+16a^{4}+16a^{3}$; &emsp; $6a^{4}+48a$; &emsp; $10a^{5}-40a^{3}$.
+</div>
+
+<button class="accordion-btn btn-teoria" onclick="toggle(this)">📚 Teoria</button>
+<div class="accordion-content">
+<b>MCD di polinomi:</b> si scompongono i polinomi in fattori irriducibili e si prendono i fattori <b>comuni</b> con il <b>minimo</b> esponente.<br><br>
+<b>mcm di polinomi:</b> si prendono <b>tutti</b> i fattori, ciascuno con il <b>massimo</b> esponente.<br><br>
+<b>Regola per i coefficienti numerici:</b> si applica la stessa regola del MCD e mcm tra numeri ($\text{MCD}(4,6,10)=2$; $\text{mcm}(4,6,10)=60$).
+</div>
+
+<button class="accordion-btn btn-suggerimenti" onclick="toggle(this)">💡 Suggerimenti</button>
+<div class="accordion-content">
+Scomponi ciascun polinomio in fattori irriducibili.<br>
+Disponi le scomposizioni «in colonna» allineando i fattori comuni. Poi applica le regole di MCD (minimo esponente) e mcm (massimo esponente).
+</div>
+
+<button class="accordion-btn btn-svolgimento" onclick="toggle(this)">✏️ Svolgimento</button>
+<div class="accordion-content">
+<div class="step">
+<div class="step-label">Scomposizione dei tre polinomi</div>
+$$4a^{5}+16a^{4}+16a^{3}=4a^{3}(a^{2}+4a+4)=2^{2}\cdot a^{3}\cdot(a+2)^{2}$$
+$$6a^{4}+48a=6a(a^{3}+8)=2\cdot 3\cdot a\cdot(a+2)\cdot(a^{2}-2a+4)$$
+$$10a^{5}-40a^{3}=10a^{3}(a^{2}-4)=2\cdot 5\cdot a^{3}\cdot(a+2)\cdot(a-2)$$
+</div>
+
+<div class="step">
+<div class="step-label">Disposizione in colonna</div>
+<table style="margin:12px auto;border-collapse:collapse;font-size:.95em">
+<tr style="border-bottom:2px solid #2c3e50">
+<td style="padding:6px 14px;text-align:left"><b>Polinomio</b></td>
+<td style="padding:6px 10px;text-align:center"><b>Coeff.</b></td>
+<td style="padding:6px 10px;text-align:center">$a$</td>
+<td style="padding:6px 10px;text-align:center">$(a+2)$</td>
+<td style="padding:6px 10px;text-align:center">$(a-2)$</td>
+<td style="padding:6px 10px;text-align:center">$(a^{2}-2a+4)$</td>
+</tr>
+<tr>
+<td style="padding:4px 14px">$4a^{5}+16a^{4}+16a^{3}$</td>
+<td style="padding:4px 10px;text-align:center">$2^{2}$</td>
+<td style="padding:4px 10px;text-align:center">$a^{3}$</td>
+<td style="padding:4px 10px;text-align:center">$(a+2)^{2}$</td>
+<td style="padding:4px 10px;text-align:center">—</td>
+<td style="padding:4px 10px;text-align:center">—</td>
+</tr>
+<tr>
+<td style="padding:4px 14px">$6a^{4}+48a$</td>
+<td style="padding:4px 10px;text-align:center">$2\cdot 3$</td>
+<td style="padding:4px 10px;text-align:center">$a$</td>
+<td style="padding:4px 10px;text-align:center">$(a+2)$</td>
+<td style="padding:4px 10px;text-align:center">—</td>
+<td style="padding:4px 10px;text-align:center">$(a^{2}-2a+4)$</td>
+</tr>
+<tr>
+<td style="padding:4px 14px">$10a^{5}-40a^{3}$</td>
+<td style="padding:4px 10px;text-align:center">$2\cdot 5$</td>
+<td style="padding:4px 10px;text-align:center">$a^{3}$</td>
+<td style="padding:4px 10px;text-align:center">$(a+2)$</td>
+<td style="padding:4px 10px;text-align:center">$(a-2)$</td>
+<td style="padding:4px 10px;text-align:center">—</td>
+</tr>
+</table>
+</div>
+
+<div class="step">
+<div class="step-label">Calcolo di MCD e mcm</div>
+<b>MCD</b>: fattori <em>comuni</em> con <em>minimo</em> esponente:
+$$\text{MCD}=2\cdot a\cdot(a+2)=2a(a+2)$$
+<b>mcm</b>: <em>tutti</em> i fattori con <em>massimo</em> esponente:
+$$\text{mcm}=2^{2}\cdot 3\cdot 5\cdot a^{3}\cdot(a+2)^{2}\cdot(a-2)\cdot(a^{2}-2a+4)=60a^{3}(a+2)^{2}(a-2)(a^{2}-2a+4)$$
+</div>
+</div>
+
+<button class="accordion-btn btn-soluzione" onclick="toggle(this)">✅ Soluzione</button>
+<div class="accordion-content">
+<div class="result-box">
+$\text{MCD}=2a(a+2)$<br><br>
+$\text{mcm}=60a^{3}(a+2)^{2}(a-2)(a^{2}-2a+4)$
+</div>
+</div>
+</div>
+
+<table class="punteggio-table">
+<tr><th>Esercizio</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>TOTALE</th></tr>
+<tr><td><b>Punteggio</b></td><td>2</td><td>1,5</td><td>1,5</td><td>2</td><td>2</td><td>1</td><td><b>10</b></td></tr>
+</table>
+
+</div>
+<!-- ====== FINE PROVA B ====== -->
+</div>
+<!-- ====== FINE CONTAINER ====== -->
+
+<script>
+/* ========== Gestione Tab ========== */
+function openTab(tabId, btn) {
+  // Nascondi tutti i contenuti
+  document.querySelectorAll('.tab-content').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  // Disattiva tutti i pulsanti
+  document.querySelectorAll('.tab-btn').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  // Mostra il tab selezionato
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+
+  // Riesegui il rendering MathJax nel tab appena aperto
+  if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+    MathJax.typesetPromise([document.getElementById(tabId)]);
+  }
+}
+
+/* ========== Gestione Accordion ========== */
+function toggle(btn) {
+  var content = btn.nextElementSibling;
+  var isOpen = content.classList.contains('show');
+
+  // Chiudi tutti gli accordion dello stesso esercizio
+  var exercise = btn.closest('.exercise');
+  exercise.querySelectorAll('.accordion-content').forEach(function(el) {
+    el.classList.remove('show');
+  });
+  exercise.querySelectorAll('.accordion-btn').forEach(function(el) {
+    el.classList.remove('open');
+  });
+
+  // Se non era aperto, aprilo
+  if (!isOpen) {
+    content.classList.add('show');
+    btn.classList.add('open');
+
+    // Riesegui il rendering MathJax nel contenuto appena aperto
+    if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+      MathJax.typesetPromise([content]);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
